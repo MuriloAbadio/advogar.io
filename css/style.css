@@ -407,7 +407,7 @@ strong {
   flex: 0 0 100%;
   text-align: center;
   font-family: var(--fonte-texto);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 2.5px;
   text-transform: uppercase;
@@ -420,11 +420,11 @@ strong {
   background: transparent;
   border: 1px solid rgba(216, 194, 156, 0.35);
   color: var(--bronze-claro);
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -469,4 +469,310 @@ strong {
 }
 
 .cabecalho-pagina h1 {
-  font-size: 2.1rem;}
+  font-size: 2.1rem;
+  margin-bottom: 8px;
+}
+
+.cabecalho-pagina p {
+  color: var(--texto-suave);
+  max-width: 620px;
+}
+
+/* ---------- 10. CARDS ---------- */
+.card {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--bronze);
+  border-radius: var(--raio);
+  padding: 28px 26px;
+  box-shadow: var(--sombra-suave);
+  transition: transform var(--transicao), box-shadow var(--transicao),
+    border-color var(--transicao);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-media);
+  border-color: var(--bronze-claro);
+  border-top-color: var(--bronze);
+}
+
+.card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.card p,
+.card li {
+  color: var(--texto-suave);
+  font-size: 0.96rem;
+}
+
+.card ul {
+  padding-left: 20px;
+  margin-top: 10px;
+}
+
+.card li {
+  margin-bottom: 6px;
+}
+
+.card li::marker {
+  color: var(--bronze);
+}
+
+/* ---------- 11. NOTA DE ORIENTAÇÃO ---------- */
+.nota {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--bronze);
+  border-radius: var(--raio);
+  padding: 18px 22px;
+  font-size: 0.92rem;
+  color: var(--texto-suave);
+  margin-top: 32px;
+  box-shadow: var(--sombra-suave);
+}
+
+/* ---------- 12. FORMULÁRIO DE CONTATO ---------- */
+form.contato {
+  display: grid;
+  gap: 16px;
+  max-width: 560px;
+}
+
+form.contato label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--azul);
+  margin-bottom: 6px;
+}
+
+form.contato input[type="text"],
+form.contato input[type="email"],
+form.contato input[type="tel"],
+form.contato textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  font-size: 0.97rem;
+  color: var(--texto);
+  background: var(--fundo);
+  transition: border-color var(--transicao), box-shadow var(--transicao),
+    background var(--transicao);
+}
+
+form.contato input:hover,
+form.contato textarea:hover {
+  border-color: var(--bronze-claro);
+}
+
+form.contato input:focus,
+form.contato textarea:focus {
+  outline: none;
+  background: var(--branco);
+  border-color: var(--bronze);
+  box-shadow: 0 0 0 3px rgba(154, 123, 79, 0.2);
+}
+
+form.contato textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.check {
+  display: flex !important;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.85rem !important;
+  font-weight: 400 !important;
+  color: var(--texto-suave) !important;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.check input {
+  margin-top: 3px;
+  accent-color: var(--bronze);
+  flex-shrink: 0;
+}
+
+form.contato button.btn {
+  justify-self: start;
+}
+
+.msg {
+  font-family: var(--fonte-texto);
+  font-size: 0.9rem;
+  min-height: 1.3em;
+}
+
+.msg.erro {
+  color: var(--erro);
+}
+
+.msg.ok {
+  color: var(--sucesso);
+}
+
+/* ---------- 13. RODAPÉ ---------- */
+.rodape {
+  background: var(--azul-escuro);
+  color: #b9c2d0;
+  padding: 44px 0 36px;
+  font-family: var(--fonte-texto);
+  font-size: 0.87rem;
+  line-height: 1.8;
+  border-top: 4px solid var(--bronze);
+}
+
+.rodape strong {
+  color: var(--branco);
+  font-size: 1rem;
+}
+
+.rodape a {
+  color: var(--bronze-claro);
+}
+
+.rodape a:hover {
+  color: var(--branco);
+}
+
+.rodape .aviso {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 22px;
+  padding-top: 18px;
+  font-size: 0.8rem;
+  color: #97a2b3;
+  max-width: 880px;
+}
+
+/* ---------- 14. ANIMAÇÕES ---------- */
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.secao .card {
+  animation: aparecer 0.8s ease both;
+}
+
+.grid .card:nth-child(2) { animation-delay: 0.1s; }
+.grid .card:nth-child(3) { animation-delay: 0.2s; }
+.grid .card:nth-child(4) { animation-delay: 0.3s; }
+
+/* ---------- 15. RESPONSIVO ---------- */
+@media (max-width: 860px) {
+  .secao { padding: 56px 0; }
+  .hero { padding: 80px 0 72px; }
+  .hero h1 { font-size: 2.2rem; }
+}
+
+@media (max-width: 720px) {
+  .menu-btn { display: block; }
+
+  .topo .container nav {
+    width: 100%;
+  }
+
+  .menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--borda);
+    margin-top: 8px;
+  }
+
+  .menu.aberto { display: flex; }
+
+  .menu a {
+    padding: 12px 6px;
+    border-bottom: 1px solid var(--fundo-suave);
+  }
+
+  .hero { padding: 60px 0 56px; }
+  .hero h1 { font-size: 1.85rem; }
+  .hero p { font-size: 1rem; }
+  .btn-sec { margin: 12px 0 0; }
+  .btn { display: block; text-align: center; }
+  .hero .btn + .btn { margin-left: 0; }
+  form.contato button.btn { justify-self: stretch; }
+
+  .secao h2 { font-size: 1.5rem; }
+  .cabecalho-pagina { padding: 40px 0 32px; }
+  .cabecalho-pagina h1 { font-size: 1.7rem; }
+  .card { padding: 22px 20px; }
+}
+
+/* ---------- 16. ACESSIBILIDADE ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- 17. IMPRESSÃO ---------- */
+@media print {
+  .topo,
+  .faixa,
+  .menu-btn,
+  .btn,
+  form.contato {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .hero {
+    background: #fff;
+    color: #000;
+    padding: 20px 0;
+  }
+
+  .hero h1,
+  .hero p {
+    color: #000;
+  }
+
+  .card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .rodape {
+    background: #fff;
+    color: #000;
+    border-top: 1px solid #000;
+  }
+
+  .rodape strong,
+  .rodape a {
+    color: #000;
+  }
+}
