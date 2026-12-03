@@ -65,6 +65,61 @@
     if (v) el.textContent = v;
   });
 
+  // ===== Carrossel da faixa de áreas (troca a cada 4 segundos) =====
+  var trilho = document.getElementById("faixa-trilho");
+  if (trilho) {
+    var itens = trilho.querySelectorAll("span");
+    var pontosBox = document.getElementById("faixa-pontos");
+    var faixa = trilho.closest(".faixa");
+    var atual = 0;
+    var timer = null;
+
+    Array.prototype.forEach.call(itens, function (_, idx) {
+      var dot = document.createElement("button");
+      dot.type = "button";
+      if (idx === 0) dot.className = "ativo";
+      dot.addEventListener("click", function () {
+        irPara(idx);
+        reiniciar();
+      });
+      pontosBox.appendChild(dot);
+    });
+
+    var pontos = pontosBox.querySelectorAll("button");
+
+    function irPara(indice) {
+      atual = (indice + itens.length) % itens.length;
+      trilho.style.transform = "translateX(-" + (atual * 100) + "%)";
+      Array.prototype.forEach.call(pontos, function (p, i) {
+        p.classList.toggle("ativo", i === atual);
+      });
+    }
+
+    function iniciar() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      timer = setInterval(function () {
+        irPara(atual + 1);
+      }, 4000);
+    }
+
+    function reiniciar() {
+      clearInterval(timer);
+      iniciar();
+    }
+
+    Array.prototype.forEach.call(faixa.querySelectorAll(".faixa-seta"), function (seta) {
+      seta.addEventListener("click", function () {
+        irPara(atual + Number(seta.getAttribute("data-dir")));
+        reiniciar();
+      });
+    });
+
+    faixa.addEventListener("mouseenter", function () { clearInterval(timer); });
+    faixa.addEventListener("mouseleave", iniciar);
+
+    iniciar();
+  }
+
   // ===== Formulário de contato (sem pop-up, com consentimento LGPD) =====
   var form = document.getElementById("form-contato");
   if (form) {
